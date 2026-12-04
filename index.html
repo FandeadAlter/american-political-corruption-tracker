@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Political Corruption Tracker — poidh bounty #1577</title>
+<meta name="description" content="A free, open-source, searchable tracker of documented events, investigations, transactions and relationships involving Donald Trump, his administration and Republican officials since 20 January 2025. Built for poidh bounty 1577.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="American Political Corruption Tracker — poidh bounty #1577">
+<meta property="og:description" content="Allegations, documented facts, investigations and official findings — separated, sourced, and downloadable. Coverage from 20 January 2025.">
+<meta property="og:image" content="https://fandeadalter.github.io/american-political-corruption-tracker/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fandeadalter.github.io/american-political-corruption-tracker/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111a2e'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23e8c15a' font-family='Georgia'>§</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Free &middot; Open source &middot; Built for <a href="https://poidh.xyz/base/bounty/1577" target="_blank" rel="noopener">poidh bounty #1577</a></div>
+    <h1>American Political<br>Corruption Tracker</h1>
+    <p class="lede">Events, people, organizations, transactions, investigations and relationships involving
+    Donald Trump, his administration and Republican officials — from <strong>20 January 2025</strong> onward.
+    Every record is labeled by evidence status and linked to its original source so you can verify it yourself.</p>
+    <div class="stats" id="stats"></div>
+    <div class="legend" id="legend"></div>
+    <p class="disclaimer">Inclusion is not a finding of wrongdoing. Allegations are labeled as allegations,
+    documented events as documented facts, and only courts, inspectors general, auditors and convictions
+    count as official findings. Each record also carries the subject's response where the source records one.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <input id="q" type="search" placeholder="Search people, organizations, events, keywords…" aria-label="Search">
+    <select id="f-category" aria-label="Category"></select>
+    <select id="f-status" aria-label="Evidence status"></select>
+    <select id="f-year" aria-label="Year"></select>
+    <select id="f-sort" aria-label="Sort">
+      <option value="date-desc">Newest first</option>
+      <option value="date-asc">Oldest first</option>
+      <option value="amount-desc">Largest amount</option>
+    </select>
+    <button id="clear" type="button">Clear</button>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button data-view="records" class="active" type="button">Records</button>
+    <button data-view="timeline" type="button">Timeline</button>
+    <button data-view="money" type="button">Follow the money</button>
+    <button data-view="graph" type="button">Relationships</button>
+    <button data-view="people" type="button">People &amp; orgs</button>
+    <button data-view="method" type="button">Methodology</button>
+  </nav>
+
+  <p id="result-count" class="result-count"></p>
+  <section id="view"></section>
+
+  <section class="download">
+    <h2>Download the dataset</h2>
+    <p>The full structured dataset is public and free to reuse (CC&nbsp;BY&nbsp;4.0; source articles remain
+    their publishers' property — please credit and support the original reporting).</p>
+    <p>
+      <a class="btn" href="data/records.json" download>records.json</a>
+      <a class="btn" href="data/records.csv" download>records.csv</a>
+      <button class="btn" id="dl-filtered" type="button">Filtered records (CSV)</button>
+      <a class="btn" href="https://github.com/FandeadAlter/american-political-corruption-tracker" target="_blank" rel="noopener">Source code on GitHub</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Created for <a href="https://poidh.xyz/base/bounty/1577" target="_blank" rel="noopener">poidh Base bounty #1577 — “Build an American Political Corruption Tracker”</a>.
+    This project amplifies the work of journalists, historians, researchers and public-record keepers; it does not replace
+    their reporting and implies no endorsement by them. Always read the original source.</p>
+    <p id="compiled"></p>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button id="modal-close" type="button" aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
